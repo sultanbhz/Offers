@@ -1093,13 +1093,24 @@
                   <label for="targetEmail">البريد الإلكتروني المستقبل</label>
                   <input id="targetEmail" name="targetEmail" type="email" placeholder="name@example.com" />
                 </div>
+                <div class="field full">
+                  <label for="whatsappApiEndpoint">رابط WhatsApp API Proxy</label>
+                  <input
+                    id="whatsappApiEndpoint"
+                    name="whatsappApiEndpoint"
+                    type="url"
+                    value="http://localhost:3000/send-whatsapp"
+                    placeholder="https://your-domain.com/send-whatsapp"
+                  />
+                </div>
               </div>
               <p class="form-help">
-                أدخل رقم واتساب مع مفتاح الدولة بدون علامة +، أو أدخل بريدا إلكترونيا. سيتم فتح تطبيق واتساب
-                أو البريد لديك لتأكيد الإرسال.
+                أدخل رقم واتساب مع مفتاح الدولة بدون علامة +. زر API يرسل عبر خادم وسيط آمن حتى لا يظهر
+                توكن WhatsApp Business داخل المتصفح. زر رابط واتساب يبقى خيارا احتياطيا بدون API.
               </p>
               <div class="idea-actions">
-                <button class="control" type="button" id="sendWhatsApp">إرسال عبر واتساب</button>
+                <button class="control primary-action" type="button" id="sendWhatsAppApi">إرسال عبر WhatsApp API</button>
+                <button class="control" type="button" id="sendWhatsApp">إرسال عبر رابط واتساب</button>
                 <button class="control" type="button" id="sendEmail">إرسال عبر البريد</button>
               </div>
             </div>
@@ -1248,6 +1259,39 @@
         const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
         window.open(url, "_blank", "noopener,noreferrer");
         ideaStatus.textContent = "تم فتح واتساب لإرسال آخر فكرة محفوظة.";
+      });
+
+      document.getElementById("sendWhatsAppApi").addEventListener("click", async () => {
+        const text = latestIdeaText();
+        const number = document.getElementById("targetWhatsApp").value.replace(/[^\d]/g, "");
+        const endpoint = document.getElementById("whatsappApiEndpoint").value.trim();
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر WhatsApp API.";
+          return;
+        }
+        if (!number) {
+          ideaStatus.textContent = "أدخل رقم واتساب مع مفتاح الدولة، مثال: 9665XXXXXXXX.";
+          return;
+        }
+        if (!endpoint) {
+          ideaStatus.textContent = "أدخل رابط WhatsApp API Proxy.";
+          return;
+        }
+        ideaStatus.textContent = "جاري الإرسال عبر WhatsApp API...";
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ to: number, message: text }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(result.error || "تعذر إرسال الرسالة عبر WhatsApp API.");
+          }
+          ideaStatus.textContent = "تم إرسال آخر فكرة عبر WhatsApp API.";
+        } catch (error) {
+          ideaStatus.textContent = `فشل الإرسال عبر API: ${error.message}`;
+        }
       });
 
       document.getElementById("sendEmail").addEventListener("click", () => {
