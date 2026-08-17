@@ -571,6 +571,18 @@
         margin-top: 18px;
       }
 
+      .send-box {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+      }
+
+      .send-box h3 {
+        margin: 0 0 12px;
+      }
+
       .saved-idea {
         padding: 16px;
         border-radius: 18px;
@@ -1064,6 +1076,33 @@
               <button class="control" type="button" id="copyLatestIdea">نسخ آخر فكرة</button>
               <button class="control" type="button" id="downloadIdeas">تحميل كل الأفكار JSON</button>
             </div>
+
+            <div class="send-box">
+              <h3>إرسال آخر فكرة محفوظة</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="targetWhatsApp">رقم واتساب المستقبل</label>
+                  <input
+                    id="targetWhatsApp"
+                    name="targetWhatsApp"
+                    inputmode="tel"
+                    placeholder="مثال: 9665XXXXXXXX"
+                  />
+                </div>
+                <div class="field">
+                  <label for="targetEmail">البريد الإلكتروني المستقبل</label>
+                  <input id="targetEmail" name="targetEmail" type="email" placeholder="name@example.com" />
+                </div>
+              </div>
+              <p class="form-help">
+                أدخل رقم واتساب مع مفتاح الدولة بدون علامة +، أو أدخل بريدا إلكترونيا. سيتم فتح تطبيق واتساب
+                أو البريد لديك لتأكيد الإرسال.
+              </p>
+              <div class="idea-actions">
+                <button class="control" type="button" id="sendWhatsApp">إرسال عبر واتساب</button>
+                <button class="control" type="button" id="sendEmail">إرسال عبر البريد</button>
+              </div>
+            </div>
             <p class="idea-status" id="ideaStatus" role="status"></p>
           </form>
           <div class="saved-ideas" id="savedIdeas" aria-live="polite"></div>
@@ -1193,6 +1232,39 @@
         link.click();
         URL.revokeObjectURL(url);
         ideaStatus.textContent = "تم تجهيز ملف الأفكار للتحميل.";
+      });
+
+      document.getElementById("sendWhatsApp").addEventListener("click", () => {
+        const text = latestIdeaText();
+        const number = document.getElementById("targetWhatsApp").value.replace(/[^\d]/g, "");
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر واتساب.";
+          return;
+        }
+        if (!number) {
+          ideaStatus.textContent = "أدخل رقم واتساب مع مفتاح الدولة، مثال: 9665XXXXXXXX.";
+          return;
+        }
+        const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        ideaStatus.textContent = "تم فتح واتساب لإرسال آخر فكرة محفوظة.";
+      });
+
+      document.getElementById("sendEmail").addEventListener("click", () => {
+        const text = latestIdeaText();
+        const email = document.getElementById("targetEmail").value.trim();
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر البريد.";
+          return;
+        }
+        if (!email) {
+          ideaStatus.textContent = "أدخل البريد الإلكتروني المستقبل.";
+          return;
+        }
+        const subject = encodeURIComponent("فكرة جديدة لتبني الذكاء الاصطناعي");
+        const body = encodeURIComponent(text);
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+        ideaStatus.textContent = "تم فتح تطبيق البريد لإرسال آخر فكرة محفوظة.";
       });
 
       showSlide(0);
