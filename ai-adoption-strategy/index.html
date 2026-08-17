@@ -456,6 +456,132 @@
         font-size: 0.92rem;
       }
 
+      .idea-hub {
+        margin-top: 26px;
+        padding: 28px;
+        border-radius: var(--radius);
+        background: linear-gradient(160deg, rgba(80, 213, 255, 0.13), rgba(255, 255, 255, 0.055));
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: var(--shadow);
+      }
+
+      .idea-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .idea-header h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+
+      .idea-header p,
+      .form-help,
+      .idea-status,
+      .saved-idea {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .idea-panel {
+        display: none;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .idea-panel.open {
+        display: block;
+        animation: fadeIn 0.24s ease both;
+      }
+
+      .idea-form {
+        display: grid;
+        gap: 18px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 13px 14px;
+        color: var(--text);
+        background: rgba(7, 17, 31, 0.68);
+        outline: none;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: rgba(80, 213, 255, 0.75);
+        box-shadow: 0 0 0 4px rgba(80, 213, 255, 0.12);
+      }
+
+      .idea-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .primary-action {
+        border: 0;
+        color: #07111f;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        font-weight: 900;
+      }
+
+      .idea-status {
+        min-height: 28px;
+        margin: 0;
+      }
+
+      .saved-ideas {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .saved-idea {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .saved-idea strong {
+        color: var(--accent-2);
+      }
+
       @media (max-width: 900px) {
         .topbar,
         .hero {
@@ -471,7 +597,8 @@
         .grid.three,
         .products,
         .metric-row,
-        .timeline {
+        .timeline,
+        .form-grid {
           grid-template-columns: 1fr;
         }
 
@@ -481,6 +608,11 @@
 
         .hero-card {
           min-height: 360px;
+        }
+
+        .idea-header {
+          align-items: flex-start;
+          flex-direction: column;
         }
       }
 
@@ -854,6 +986,89 @@
         <button class="control" type="button" id="prev">السابق</button>
       </div>
       <p class="print-note">تلميح: استخدم أزرار التنقل أو أسهم لوحة المفاتيح، ويمكن الطباعة إلى PDF من المتصفح.</p>
+
+      <section class="idea-hub" aria-labelledby="ideaHubTitle">
+        <div class="idea-header">
+          <div>
+            <p class="eyebrow">شاركنا أفكارك</p>
+            <h2 id="ideaHubTitle">أضف فكرة أو حالة استخدام جديدة للذكاء الاصطناعي</h2>
+            <p>
+              اضغط الزر، أدخل معلوماتك الأساسية، ثم اكتب الفكرة أو حالة الاستخدام. تحفظ البيانات محليا
+              في المتصفح، ويمكن نسخها أو تحميلها لمشاركتها مع فريق الاستراتيجية.
+            </p>
+          </div>
+          <button class="control primary-action" type="button" id="toggleIdeaForm">إضافة فكرة جديدة</button>
+        </div>
+
+        <div class="idea-panel" id="ideaPanel">
+          <form class="idea-form" id="ideaForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="participantName">الاسم</label>
+                <input id="participantName" name="participantName" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="participantDepartment">الإدارة / القطاع</label>
+                <input id="participantDepartment" name="participantDepartment" required />
+              </div>
+              <div class="field">
+                <label for="participantRole">المسمى أو الدور</label>
+                <input id="participantRole" name="participantRole" />
+              </div>
+              <div class="field">
+                <label for="participantEmail">البريد الإلكتروني</label>
+                <input id="participantEmail" name="participantEmail" type="email" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="ideaType">نوع المشاركة</label>
+                <select id="ideaType" name="ideaType" required>
+                  <option value="">اختر النوع</option>
+                  <option>فكرة منتج جديد</option>
+                  <option>حالة استخدام لتحسين عملية</option>
+                  <option>أتمتة داخلية</option>
+                  <option>تحسين تجربة عميل</option>
+                  <option>تقليل مخاطر أو امتثال</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">الأولوية المتوقعة</label>
+                <select id="priority" name="priority">
+                  <option>متوسطة</option>
+                  <option>عالية</option>
+                  <option>منخفضة</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="ideaTitle">عنوان الفكرة أو الحالة</label>
+                <input id="ideaTitle" name="ideaTitle" required />
+              </div>
+              <div class="field full">
+                <label for="ideaDescription">وصف الفكرة / حالة الاستخدام</label>
+                <textarea id="ideaDescription" name="ideaDescription" required></textarea>
+              </div>
+              <div class="field">
+                <label for="businessValue">القيمة المتوقعة</label>
+                <textarea id="businessValue" name="businessValue" placeholder="مثال: تقليل وقت المعالجة، رفع جودة القرار، زيادة الإيرادات"></textarea>
+              </div>
+              <div class="field">
+                <label for="neededData">البيانات أو الأنظمة المطلوبة</label>
+                <textarea id="neededData" name="neededData" placeholder="مثال: بيانات العملاء، التذاكر، العقود، ERP"></textarea>
+              </div>
+            </div>
+
+            <p class="form-help">
+              ملاحظة: هذه صفحة ثابتة؛ لن ترسل البيانات لأي خادم. استخدم زر النسخ أو التحميل لمشاركة الأفكار.
+            </p>
+            <div class="idea-actions">
+              <button class="control primary-action" type="submit">حفظ الفكرة محليا</button>
+              <button class="control" type="button" id="copyLatestIdea">نسخ آخر فكرة</button>
+              <button class="control" type="button" id="downloadIdeas">تحميل كل الأفكار JSON</button>
+            </div>
+            <p class="idea-status" id="ideaStatus" role="status"></p>
+          </form>
+          <div class="saved-ideas" id="savedIdeas" aria-live="polite"></div>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -861,7 +1076,13 @@
       const navButtons = Array.from(document.querySelectorAll("[data-jump]"));
       const progress = document.getElementById("progress");
       const counter = document.getElementById("counter");
+      const ideaStorageKey = "ai-adoption-shared-ideas";
+      const ideaPanel = document.getElementById("ideaPanel");
+      const ideaForm = document.getElementById("ideaForm");
+      const ideaStatus = document.getElementById("ideaStatus");
+      const savedIdeas = document.getElementById("savedIdeas");
       let current = 0;
+      let ideas = JSON.parse(localStorage.getItem(ideaStorageKey) || "[]");
 
       function showSlide(index) {
         current = (index + slides.length) % slides.length;
@@ -881,7 +1102,101 @@
         if (event.key === "ArrowRight") showSlide(current - 1);
       });
 
+      function saveIdeas() {
+        localStorage.setItem(ideaStorageKey, JSON.stringify(ideas));
+      }
+
+      function renderIdeas() {
+        if (!ideas.length) {
+          savedIdeas.innerHTML = "";
+          return;
+        }
+        savedIdeas.innerHTML = ideas
+          .slice(0, 3)
+          .map(
+            (idea) => `
+              <article class="saved-idea">
+                <strong>${escapeHtml(idea.ideaTitle)}</strong>
+                <p>${escapeHtml(idea.ideaType)} - ${escapeHtml(idea.participantDepartment)} - ${escapeHtml(idea.priority)}</p>
+                <p>${escapeHtml(idea.ideaDescription).slice(0, 180)}${idea.ideaDescription.length > 180 ? "..." : ""}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function latestIdeaText() {
+        if (!ideas.length) return "";
+        const idea = ideas[0];
+        return [
+          "فكرة/حالة استخدام للذكاء الاصطناعي",
+          `الاسم: ${idea.participantName}`,
+          `الإدارة: ${idea.participantDepartment}`,
+          `الدور: ${idea.participantRole || "-"}`,
+          `البريد: ${idea.participantEmail || "-"}`,
+          `النوع: ${idea.ideaType}`,
+          `الأولوية: ${idea.priority}`,
+          `العنوان: ${idea.ideaTitle}`,
+          `الوصف: ${idea.ideaDescription}`,
+          `القيمة المتوقعة: ${idea.businessValue || "-"}`,
+          `البيانات/الأنظمة المطلوبة: ${idea.neededData || "-"}`,
+          `تاريخ الإدخال: ${idea.createdAt}`,
+        ].join("\n");
+      }
+
+      document.getElementById("toggleIdeaForm").addEventListener("click", () => {
+        ideaPanel.classList.toggle("open");
+      });
+
+      ideaForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(ideaForm);
+        const idea = Object.fromEntries(formData.entries());
+        idea.id = crypto.randomUUID ? crypto.randomUUID() : `idea-${Date.now()}`;
+        idea.createdAt = new Date().toISOString();
+        ideas.unshift(idea);
+        saveIdeas();
+        renderIdeas();
+        ideaForm.reset();
+        ideaStatus.textContent = "تم حفظ الفكرة محليا. يمكنك نسخها أو تحميل كل الأفكار.";
+      });
+
+      document.getElementById("copyLatestIdea").addEventListener("click", async () => {
+        const text = latestIdeaText();
+        if (!text) {
+          ideaStatus.textContent = "لا توجد أفكار محفوظة للنسخ.";
+          return;
+        }
+        await navigator.clipboard.writeText(text);
+        ideaStatus.textContent = "تم نسخ آخر فكرة إلى الحافظة.";
+      });
+
+      document.getElementById("downloadIdeas").addEventListener("click", () => {
+        if (!ideas.length) {
+          ideaStatus.textContent = "لا توجد أفكار محفوظة للتحميل.";
+          return;
+        }
+        const blob = new Blob([JSON.stringify(ideas, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ai-adoption-ideas.json";
+        link.click();
+        URL.revokeObjectURL(url);
+        ideaStatus.textContent = "تم تجهيز ملف الأفكار للتحميل.";
+      });
+
       showSlide(0);
+      renderIdeas();
     </script>
   </body>
 </html>
