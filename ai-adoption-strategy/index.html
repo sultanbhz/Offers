@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>استراتيجية تبني الذكاء الاصطناعي</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.14);
+        --text: #f8fbff;
+        --muted: #bdd0e5;
+        --accent: #50d5ff;
+        --accent-2: #8bffbe;
+        --accent-3: #ffd166;
+        --danger: #ff7b7b;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+        --radius: 26px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(80, 213, 255, 0.22), transparent 36rem),
+          radial-gradient(circle at bottom right, rgba(139, 255, 190, 0.16), transparent 34rem),
+          linear-gradient(135deg, #07111f 0%, #0d1b31 55%, #111827 100%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .app-shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 42px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: #07111f;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 12px 36px rgba(80, 213, 255, 0.28);
+      }
+
+      .brand small,
+      .kicker,
+      .eyebrow {
+        color: var(--muted);
+      }
+
+      .nav-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .nav-pills button,
+      .control {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 10px 14px;
+        cursor: pointer;
+        transition: 0.2s ease;
+        font-family: inherit;
+      }
+
+      .nav-pills button:hover,
+      .nav-pills button.active,
+      .control:hover {
+        border-color: rgba(80, 213, 255, 0.7);
+        background: rgba(80, 213, 255, 0.13);
+      }
+
+      .deck {
+        position: relative;
+        min-height: 640px;
+      }
+
+      .slide {
+        display: none;
+        min-height: 640px;
+        padding: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        overflow: hidden;
+      }
+
+      .slide.active {
+        display: block;
+        animation: fadeIn 0.28s ease both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .hero h1,
+      .slide h2 {
+        margin: 0;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 5.6rem);
+      }
+
+      .slide h2 {
+        font-size: clamp(2rem, 4.3vw, 4.1rem);
+        max-width: 900px;
+      }
+
+      .lead {
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        line-height: 1.8;
+      }
+
+      .hero-card {
+        position: relative;
+        min-height: 430px;
+        padding: 28px;
+        border-radius: 32px;
+        background:
+          linear-gradient(145deg, rgba(80, 213, 255, 0.22), rgba(139, 255, 190, 0.08)),
+          rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .orbit {
+        position: absolute;
+        inset: 42px;
+        border: 1px dashed rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+      }
+
+      .core {
+        position: absolute;
+        inset: 50%;
+        width: 138px;
+        height: 138px;
+        translate: -50% -50%;
+        display: grid;
+        place-items: center;
+        border-radius: 36px;
+        color: #07111f;
+        font-size: 2.8rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      }
+
+      .node {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 118px;
+        min-height: 72px;
+        padding: 12px;
+        text-align: center;
+        border-radius: 22px;
+        background: rgba(7, 17, 31, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--text);
+        font-size: 0.92rem;
+      }
+
+      .node:nth-of-type(2) {
+        top: 18px;
+        right: 28px;
+      }
+
+      .node:nth-of-type(3) {
+        top: 18px;
+        left: 28px;
+      }
+
+      .node:nth-of-type(4) {
+        bottom: 18px;
+        right: 28px;
+      }
+
+      .node:nth-of-type(5) {
+        bottom: 18px;
+        left: 28px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .chip {
+        padding: 9px 13px;
+        border-radius: 999px;
+        color: #07111f;
+        background: var(--accent-3);
+        font-weight: 700;
+      }
+
+      .chip.secondary {
+        background: var(--accent-2);
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+        margin-top: 34px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 22px;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .card strong {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--accent);
+        font-size: 1.14rem;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .card p {
+        margin: 0;
+      }
+
+      .card ul {
+        margin: 8px 0 0;
+        padding: 0 20px 0 0;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .stage {
+        position: relative;
+        padding: 22px 18px;
+        min-height: 260px;
+        border-radius: 24px;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .stage-number {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        color: #07111f;
+        font-weight: 900;
+        background: var(--accent-2);
+        margin-bottom: 16px;
+      }
+
+      .stage h3,
+      .product h3 {
+        margin: 0 0 10px;
+      }
+
+      .stage p,
+      .product p,
+      .metric p {
+        color: var(--muted);
+        line-height: 1.7;
+        margin: 0;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .product {
+        min-height: 230px;
+        padding: 22px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.055));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .product .tag {
+        display: inline-flex;
+        margin-bottom: 14px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        color: #07111f;
+        background: var(--accent);
+        font-weight: 800;
+      }
+
+      .matrix {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border-radius: 22px;
+        margin-top: 32px;
+        background: var(--panel);
+      }
+
+      .matrix th,
+      .matrix td {
+        padding: 17px;
+        text-align: right;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+      }
+
+      .matrix th {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .matrix tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .score {
+        display: inline-block;
+        min-width: 52px;
+        padding: 6px 10px;
+        text-align: center;
+        border-radius: 999px;
+        color: #07111f;
+        background: var(--accent-2);
+        font-weight: 900;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .metric {
+        padding: 24px;
+        border-radius: 24px;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .metric b {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 2rem;
+        color: var(--accent-3);
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .progress {
+        flex: 1;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        width: 12.5%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.25s ease;
+      }
+
+      .slide-counter {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .print-note {
+        margin-top: 14px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 0.92rem;
+      }
+
+      .idea-hub {
+        margin-top: 26px;
+        padding: 28px;
+        border-radius: var(--radius);
+        background: linear-gradient(160deg, rgba(80, 213, 255, 0.13), rgba(255, 255, 255, 0.055));
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: var(--shadow);
+      }
+
+      .idea-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .idea-header h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+
+      .idea-header p,
+      .form-help,
+      .idea-status,
+      .saved-idea {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .idea-panel {
+        display: none;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .idea-panel.open {
+        display: block;
+        animation: fadeIn 0.24s ease both;
+      }
+
+      .idea-form {
+        display: grid;
+        gap: 18px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 13px 14px;
+        color: var(--text);
+        background: rgba(7, 17, 31, 0.68);
+        outline: none;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: rgba(80, 213, 255, 0.75);
+        box-shadow: 0 0 0 4px rgba(80, 213, 255, 0.12);
+      }
+
+      .idea-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .primary-action {
+        border: 0;
+        color: #07111f;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        font-weight: 900;
+      }
+
+      .idea-status {
+        min-height: 28px;
+        margin: 0;
+      }
+
+      .saved-ideas {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .send-box {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+      }
+
+      .send-box h3 {
+        margin: 0 0 12px;
+      }
+
+      .saved-idea {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .saved-idea strong {
+        color: var(--accent-2);
+      }
+
+      @media (max-width: 900px) {
+        .topbar,
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .grid.two,
+        .grid.three,
+        .products,
+        .metric-row,
+        .timeline,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .slide {
+          padding: 26px;
+        }
+
+        .hero-card {
+          min-height: 360px;
+        }
+
+        .idea-header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #111827;
+        }
+
+        .topbar,
+        .controls,
+        .print-note {
+          display: none;
+        }
+
+        .app-shell {
+          width: 100%;
+          padding: 0;
+        }
+
+        .slide {
+          display: block !important;
+          min-height: auto;
+          margin: 0 0 18px;
+          break-after: page;
+          color: #111827;
+          background: #fff;
+          box-shadow: none;
+          border: 1px solid #d1d5db;
+        }
+
+        .card p,
+        .card li,
+        .stage p,
+        .product p,
+        .metric p,
+        .matrix td,
+        .lead,
+        .kicker,
+        .eyebrow {
+          color: #374151;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <strong>استراتيجية تبني الذكاء الاصطناعي</strong><br />
+            <small>عرض تنفيذي قابل للتخصيص للمؤسسات</small>
+          </div>
+        </div>
+        <nav class="nav-pills" aria-label="التنقل بين الشرائح">
+          <button type="button" data-jump="0" class="active">الرؤية</button>
+          <button type="button" data-jump="1">المراحل</button>
+          <button type="button" data-jump="2">المنهجيات</button>
+          <button type="button" data-jump="3">التشغيل</button>
+          <button type="button" data-jump="4">المنتجات</button>
+          <button type="button" data-jump="5">الأولويات</button>
+          <button type="button" data-jump="6">خارطة الطريق</button>
+          <button type="button" data-jump="7">الحوكمة</button>
+          <button type="button" data-jump="8">المؤشرات</button>
+        </nav>
+      </header>
+
+      <section class="deck" aria-live="polite">
+        <article class="slide active">
+          <div class="hero">
+            <div>
+              <p class="kicker">عرض تنفيذي</p>
+              <h1>من تجارب AI متفرقة إلى قدرة مؤسسية قابلة للتوسع</h1>
+              <p class="lead">
+                الهدف ليس شراء أدوات ذكاء اصطناعي فقط، بل بناء منظومة تحول البيانات والمعرفة والعمليات
+                إلى قرارات أسرع، إنتاجية أعلى، وتجارب أفضل للعملاء والموظفين.
+              </p>
+              <div class="chips">
+                <span class="chip">قيمة أعمال</span>
+                <span class="chip secondary">حوكمة مسؤولة</span>
+                <span class="chip">توسع آمن</span>
+              </div>
+            </div>
+            <div class="hero-card" aria-label="محاور استراتيجية الذكاء الاصطناعي">
+              <div class="orbit"></div>
+              <div class="node">الاستراتيجية والحوكمة</div>
+              <div class="node">البيانات والمنصات</div>
+              <div class="node">المنتجات وحالات الاستخدام</div>
+              <div class="node">التغيير وبناء القدرات</div>
+              <div class="core">AI</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">منهجية مقترحة</p>
+          <h2>تبني الذكاء الاصطناعي عبر خمس موجات متتابعة</h2>
+          <div class="timeline">
+            <div class="stage">
+              <div class="stage-number">1</div>
+              <h3>اكتشاف القيمة</h3>
+              <p>حصر الفرص، تصنيفها حسب الأثر والجاهزية والمخاطر، وربطها بأهداف الإدارة.</p>
+            </div>
+            <div class="stage">
+              <div class="stage-number">2</div>
+              <h3>جاهزية البيانات</h3>
+              <p>تقييم جودة البيانات، الملكية، الخصوصية، والتكامل مع الأنظمة التشغيلية.</p>
+            </div>
+            <div class="stage">
+              <div class="stage-number">3</div>
+              <h3>تجارب سريعة</h3>
+              <p>تنفيذ نماذج أولية خلال دورات قصيرة لإثبات القيمة قبل التوسع.</p>
+            </div>
+            <div class="stage">
+              <div class="stage-number">4</div>
+              <h3>منتجات قابلة للتوسع</h3>
+              <p>تحويل التجارب الناجحة إلى منتجات مدارة بمالكين وخدمات دعم ومقاييس أداء.</p>
+            </div>
+            <div class="stage">
+              <div class="stage-number">5</div>
+              <h3>تشغيل وتحسين</h3>
+              <p>مراقبة الأداء والمخاطر والتبني، وتحديث النماذج والسياسات باستمرار.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">منهجيات تنفيذ يمكن الاختيار بينها</p>
+          <h2>ثلاث طرق عملية حسب نضج المؤسسة وحجم الطموح</h2>
+          <div class="grid three">
+            <div class="card">
+              <strong>1. منهجية AI Factory</strong>
+              <p>خط إنتاج لحالات الاستخدام: اختيار، تجربة، قياس، ثم تحويل إلى منتج. مناسبة عندما تكون الفرص كثيرة وتحتاج المؤسسة سرعة في الإنجاز.</p>
+              <ul>
+                <li>Backlog موحد لحالات الاستخدام</li>
+                <li>فرق صغيرة متعددة التخصصات</li>
+                <li>بوابات قرار واضحة بين التجربة والتوسع</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>2. منهجية Hub & Spoke</strong>
+              <p>مركز تميز مركزي يضع المعايير والمنصة، ووحدات أعمال تنفذ منتجاتها. مناسبة للمؤسسات الكبيرة متعددة القطاعات.</p>
+              <ul>
+                <li>CoE مركزي للحوكمة والمنصة</li>
+                <li>سفراء AI داخل الإدارات</li>
+                <li>مشاركة المعرفة والنماذج</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>3. منهجية Responsible AI by Design</strong>
+              <p>إدخال الحوكمة، الأمن، الخصوصية، والإنصاف منذ التصميم، وليس بعد الإطلاق. مناسبة للقطاعات الحساسة والمنظمة.</p>
+              <ul>
+                <li>تصنيف المخاطر لكل حالة استخدام</li>
+                <li>Human-in-the-loop للقرارات الحساسة</li>
+                <li>اختبارات انحياز وجودة ومراقبة مستمرة</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">نموذج تشغيلي</p>
+          <h2>توزيع الأدوار يحدد سرعة التبني وجودة المخرجات</h2>
+          <div class="grid two">
+            <div class="card">
+              <strong>مجلس AI تنفيذي</strong>
+              <p>يرتب الأولويات، يوافق على الاستثمارات، ويزيل العوائق بين الإدارات. يضم التقنية، الأعمال، البيانات، المخاطر، الموارد البشرية، والشؤون القانونية.</p>
+            </div>
+            <div class="card">
+              <strong>مركز تميز AI</strong>
+              <p>يمتلك المنهجيات، القوالب، المعايير، المنصة المشتركة، وإدارة الموردين. هدفه تمكين الفرق وليس احتكار التنفيذ.</p>
+            </div>
+            <div class="card">
+              <strong>مالكو منتجات AI</strong>
+              <p>مسؤولون عن ربط المنتج بقيمة أعمال واضحة، قياس الأثر، واعتماد المستخدمين النهائيين.</p>
+            </div>
+            <div class="card">
+              <strong>LLMOps / MLOps</strong>
+              <p>تشغيل النماذج ومراقبة الجودة والتكلفة والأمن والانحرافات، مع سجل واضح للإصدارات والتغييرات.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">محفظة منتجات مقترحة</p>
+          <h2>منتجات AI تبدأ صغيرة وتكبر حسب القيمة والتبني</h2>
+          <div class="products">
+            <div class="product">
+              <span class="tag">إنتاجية</span>
+              <h3>مساعد الموظف الذكي</h3>
+              <p>بحث معرفي، تلخيص، صياغة مذكرات، إجراءات داخلية، وإجابات مبنية على سياسات المؤسسة.</p>
+            </div>
+            <div class="product">
+              <span class="tag">خدمة العملاء</span>
+              <h3>وكيل خدمة مدعوم بالذكاء الاصطناعي</h3>
+              <p>يفهم الطلب، يقترح الرد، يفتح تذاكر، ويحول الحالات الحساسة للموظف المختص.</p>
+            </div>
+            <div class="product">
+              <span class="tag">المالية</span>
+              <h3>محلل مالي تنبؤي</h3>
+              <p>توقعات تدفقات نقدية، كشف شذوذ، تحليل مصروفات، ومؤشرات إنذار مبكر.</p>
+            </div>
+            <div class="product">
+              <span class="tag">الموارد البشرية</span>
+              <h3>HR Copilot</h3>
+              <p>تحليل مهارات، توصيات تعلم، فرز أولي للمرشحين، وإجابات للموظفين وفق السياسات.</p>
+            </div>
+            <div class="product">
+              <span class="tag">المخاطر</span>
+              <h3>مراقبة الامتثال والمخاطر</h3>
+              <p>تحليل عقود، اكتشاف مخالفات، مراقبة ضوابط، وتقييم مخاطر حالات الاستخدام.</p>
+            </div>
+            <div class="product">
+              <span class="tag">المبيعات</span>
+              <h3>ذكاء تجاري ومبيعات</h3>
+              <p>توصية بالفرص، تلخيص اجتماعات العملاء، توقع الاحتفاظ، وترتيب العملاء حسب القيمة.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">اختيار الأولويات</p>
+          <h2>مصفوفة مبسطة لترتيب حالات الاستخدام</h2>
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>حالة الاستخدام</th>
+                <th>قيمة الأعمال</th>
+                <th>جاهزية البيانات</th>
+                <th>المخاطر</th>
+                <th>الأولوية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>مساعد المعرفة الداخلي</td>
+                <td><span class="score">9</span></td>
+                <td><span class="score">8</span></td>
+                <td><span class="score">متوسط</span></td>
+                <td>ابدأ الآن</td>
+              </tr>
+              <tr>
+                <td>تلخيص وتحليل العقود</td>
+                <td><span class="score">8</span></td>
+                <td><span class="score">7</span></td>
+                <td><span class="score">عال</span></td>
+                <td>ابدأ مع حوكمة قوية</td>
+              </tr>
+              <tr>
+                <td>تحليل المصروفات والشذوذ</td>
+                <td><span class="score">8</span></td>
+                <td><span class="score">8</span></td>
+                <td><span class="score">منخفض</span></td>
+                <td>منتج سريع القيمة</td>
+              </tr>
+              <tr>
+                <td>وكيل خدمة العملاء</td>
+                <td><span class="score">9</span></td>
+                <td><span class="score">6</span></td>
+                <td><span class="score">متوسط</span></td>
+                <td>نفذ تجريبيا ثم وسع</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">خارطة طريق تنفيذية</p>
+          <h2>من 90 يوما إلى قدرة مؤسسية مستدامة</h2>
+          <div class="grid three">
+            <div class="card">
+              <strong>0-90 يوما: التأسيس</strong>
+              <ul>
+                <li>تشكيل مجلس AI ومركز التميز</li>
+                <li>اختيار 10-15 حالة استخدام</li>
+                <li>إطلاق 2-3 نماذج أولية</li>
+                <li>سياسة استخدام GenAI للموظفين</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>3-9 أشهر: التوسع المنضبط</strong>
+              <ul>
+                <li>تحويل التجارب الناجحة إلى منتجات</li>
+                <li>إطلاق منصة معرفة ومساعد داخلي</li>
+                <li>تدريب القادة والفرق التشغيلية</li>
+                <li>مراقبة التكلفة والجودة والمخاطر</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>9-18 شهرا: التحول</strong>
+              <ul>
+                <li>دمج AI في العمليات الأساسية</li>
+                <li>LLMOps/MLOps مكتمل</li>
+                <li>نماذج قياس عائد الاستثمار</li>
+                <li>شراكات استراتيجية مع مزودي التقنية</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">الحوكمة والمخاطر</p>
+          <h2>الذكاء الاصطناعي المسؤول شرط للتوسع وليس عائقا له</h2>
+          <div class="grid two">
+            <div class="card">
+              <strong>سياسات أساسية</strong>
+              <ul>
+                <li>تصنيف البيانات المسموح إدخالها للنماذج</li>
+                <li>موافقة قانونية وأمنية للحالات عالية المخاطر</li>
+                <li>سجل للنماذج والموردين وحالات الاستخدام</li>
+                <li>سياسة واضحة لاستخدام أدوات الذكاء الاصطناعي العامة</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>ضوابط تشغيلية</strong>
+              <ul>
+                <li>اختبار الهلوسة والجودة قبل الإطلاق</li>
+                <li>مراجعة بشرية للقرارات المؤثرة على العملاء والموظفين</li>
+                <li>مراقبة الانحياز والأداء والتكلفة</li>
+                <li>خطط استجابة للحوادث وسحب النموذج عند الحاجة</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">خصوصية</span>
+            <span class="chip secondary">أمن سيبراني</span>
+            <span class="chip">امتثال</span>
+            <span class="chip secondary">ثقة المستخدم</span>
+          </div>
+        </article>
+
+        <article class="slide">
+          <p class="eyebrow">قياس النجاح</p>
+          <h2>مؤشرات تربط AI بالأثر المالي والتشغيلي</h2>
+          <div class="metric-row">
+            <div class="metric">
+              <b>ROI</b>
+              <p>العائد المالي من الأتمتة، تقليل التكلفة، أو نمو الإيرادات مقابل تكلفة المنصة والتشغيل.</p>
+            </div>
+            <div class="metric">
+              <b>Adoption</b>
+              <p>نسبة الاستخدام النشط، رضا المستخدمين، وعدد العمليات التي تغيرت فعليا.</p>
+            </div>
+            <div class="metric">
+              <b>Quality</b>
+              <p>دقة المخرجات، نسبة التصعيد للإنسان، ومعدل الأخطاء أو الهلوسة.</p>
+            </div>
+            <div class="metric">
+              <b>Risk</b>
+              <p>عدد الحوادث، الالتزام بالسياسات، ومؤشرات الخصوصية والأمن.</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="card">
+              <strong>قرار الاستثمار</strong>
+              <p>استثمر أكثر في المنتجات التي تثبت قيمة قابلة للقياس وتبنيا فعليا، وأوقف التجارب التي لا تتجاوز بوابات القيمة أو المخاطر.</p>
+            </div>
+            <div class="card">
+              <strong>الرسالة النهائية</strong>
+              <p>ابدأ من حالات استخدام واضحة، ابن منصة وحوكمة مشتركة، واجعل التغيير وبناء القدرات جزءا من المنتج وليس نشاطا جانبيا.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="controls">
+        <button class="control" type="button" id="next">التالي</button>
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+        <span class="slide-counter" id="counter">1 / 9</span>
+        <button class="control" type="button" id="prev">السابق</button>
+      </div>
+      <p class="print-note">تلميح: استخدم أزرار التنقل أو أسهم لوحة المفاتيح، ويمكن الطباعة إلى PDF من المتصفح.</p>
+
+      <section class="idea-hub" aria-labelledby="ideaHubTitle">
+        <div class="idea-header">
+          <div>
+            <p class="eyebrow">شاركنا أفكارك</p>
+            <h2 id="ideaHubTitle">أضف فكرة أو حالة استخدام جديدة للذكاء الاصطناعي</h2>
+            <p>
+              اضغط الزر، أدخل معلوماتك الأساسية، ثم اكتب الفكرة أو حالة الاستخدام. تحفظ البيانات محليا
+              في المتصفح، ويمكن نسخها أو تحميلها لمشاركتها مع فريق الاستراتيجية.
+            </p>
+          </div>
+          <button class="control primary-action" type="button" id="toggleIdeaForm">إضافة فكرة جديدة</button>
+        </div>
+
+        <div class="idea-panel" id="ideaPanel">
+          <form class="idea-form" id="ideaForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="participantName">الاسم</label>
+                <input id="participantName" name="participantName" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="participantDepartment">الإدارة / القطاع</label>
+                <input id="participantDepartment" name="participantDepartment" required />
+              </div>
+              <div class="field">
+                <label for="participantRole">المسمى أو الدور</label>
+                <input id="participantRole" name="participantRole" />
+              </div>
+              <div class="field">
+                <label for="participantEmail">البريد الإلكتروني</label>
+                <input id="participantEmail" name="participantEmail" type="email" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="ideaType">نوع المشاركة</label>
+                <select id="ideaType" name="ideaType" required>
+                  <option value="">اختر النوع</option>
+                  <option>فكرة منتج جديد</option>
+                  <option>حالة استخدام لتحسين عملية</option>
+                  <option>أتمتة داخلية</option>
+                  <option>تحسين تجربة عميل</option>
+                  <option>تقليل مخاطر أو امتثال</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">الأولوية المتوقعة</label>
+                <select id="priority" name="priority">
+                  <option>متوسطة</option>
+                  <option>عالية</option>
+                  <option>منخفضة</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="ideaTitle">عنوان الفكرة أو الحالة</label>
+                <input id="ideaTitle" name="ideaTitle" required />
+              </div>
+              <div class="field full">
+                <label for="ideaDescription">وصف الفكرة / حالة الاستخدام</label>
+                <textarea id="ideaDescription" name="ideaDescription" required></textarea>
+              </div>
+              <div class="field">
+                <label for="businessValue">القيمة المتوقعة</label>
+                <textarea id="businessValue" name="businessValue" placeholder="مثال: تقليل وقت المعالجة، رفع جودة القرار، زيادة الإيرادات"></textarea>
+              </div>
+              <div class="field">
+                <label for="neededData">البيانات أو الأنظمة المطلوبة</label>
+                <textarea id="neededData" name="neededData" placeholder="مثال: بيانات العملاء، التذاكر، العقود، ERP"></textarea>
+              </div>
+            </div>
+
+            <p class="form-help">
+              ملاحظة: هذه صفحة ثابتة؛ لن ترسل البيانات لأي خادم. استخدم زر النسخ أو التحميل لمشاركة الأفكار.
+            </p>
+            <div class="idea-actions">
+              <button class="control primary-action" type="submit">حفظ الفكرة محليا</button>
+              <button class="control" type="button" id="copyLatestIdea">نسخ آخر فكرة</button>
+              <button class="control" type="button" id="downloadIdeas">تحميل كل الأفكار JSON</button>
+            </div>
+
+            <div class="send-box">
+              <h3>إرسال آخر فكرة محفوظة</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="targetWhatsApp">رقم واتساب المستقبل</label>
+                  <input
+                    id="targetWhatsApp"
+                    name="targetWhatsApp"
+                    inputmode="tel"
+                    placeholder="مثال: 9665XXXXXXXX"
+                  />
+                </div>
+                <div class="field">
+                  <label for="targetEmail">البريد الإلكتروني المستقبل</label>
+                  <input id="targetEmail" name="targetEmail" type="email" placeholder="name@example.com" />
+                </div>
+                <div class="field full">
+                  <label for="whatsappApiEndpoint">رابط WhatsApp API Proxy</label>
+                  <input
+                    id="whatsappApiEndpoint"
+                    name="whatsappApiEndpoint"
+                    type="url"
+                    value="http://localhost:3000/send-whatsapp"
+                    placeholder="https://your-domain.com/send-whatsapp"
+                  />
+                </div>
+              </div>
+              <p class="form-help">
+                أدخل رقم واتساب مع مفتاح الدولة بدون علامة +. زر API يرسل عبر خادم وسيط آمن حتى لا يظهر
+                توكن WhatsApp Business داخل المتصفح. إذا فتحت العرض من GitHub أو htmlpreview فلن يعمل
+                `localhost`؛ استخدم رابط HTTPS لخادم API منشور. زر رابط واتساب يبقى خيارا احتياطيا بدون API.
+              </p>
+              <div class="idea-actions">
+                <button class="control primary-action" type="button" id="sendWhatsAppApi">إرسال عبر WhatsApp API</button>
+                <button class="control" type="button" id="sendWhatsApp">إرسال عبر رابط واتساب</button>
+                <button class="control" type="button" id="sendEmail">إرسال عبر البريد</button>
+              </div>
+            </div>
+            <p class="idea-status" id="ideaStatus" role="status"></p>
+          </form>
+          <div class="saved-ideas" id="savedIdeas" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const navButtons = Array.from(document.querySelectorAll("[data-jump]"));
+      const progress = document.getElementById("progress");
+      const counter = document.getElementById("counter");
+      const ideaStorageKey = "ai-adoption-shared-ideas";
+      const ideaPanel = document.getElementById("ideaPanel");
+      const ideaForm = document.getElementById("ideaForm");
+      const ideaStatus = document.getElementById("ideaStatus");
+      const savedIdeas = document.getElementById("savedIdeas");
+      let current = 0;
+      let ideas = JSON.parse(localStorage.getItem(ideaStorageKey) || "[]");
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+        navButtons.forEach((button, i) => button.classList.toggle("active", i === current));
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+      }
+
+      document.getElementById("next").addEventListener("click", () => showSlide(current + 1));
+      document.getElementById("prev").addEventListener("click", () => showSlide(current - 1));
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => showSlide(Number(button.dataset.jump)));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") showSlide(current + 1);
+        if (event.key === "ArrowRight") showSlide(current - 1);
+      });
+
+      function saveIdeas() {
+        localStorage.setItem(ideaStorageKey, JSON.stringify(ideas));
+      }
+
+      function renderIdeas() {
+        if (!ideas.length) {
+          savedIdeas.innerHTML = "";
+          return;
+        }
+        savedIdeas.innerHTML = ideas
+          .slice(0, 3)
+          .map(
+            (idea) => `
+              <article class="saved-idea">
+                <strong>${escapeHtml(idea.ideaTitle)}</strong>
+                <p>${escapeHtml(idea.ideaType)} - ${escapeHtml(idea.participantDepartment)} - ${escapeHtml(idea.priority)}</p>
+                <p>${escapeHtml(idea.ideaDescription).slice(0, 180)}${idea.ideaDescription.length > 180 ? "..." : ""}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function latestIdeaText() {
+        if (!ideas.length) return "";
+        const idea = ideas[0];
+        return [
+          "فكرة/حالة استخدام للذكاء الاصطناعي",
+          `الاسم: ${idea.participantName}`,
+          `الإدارة: ${idea.participantDepartment}`,
+          `الدور: ${idea.participantRole || "-"}`,
+          `البريد: ${idea.participantEmail || "-"}`,
+          `النوع: ${idea.ideaType}`,
+          `الأولوية: ${idea.priority}`,
+          `العنوان: ${idea.ideaTitle}`,
+          `الوصف: ${idea.ideaDescription}`,
+          `القيمة المتوقعة: ${idea.businessValue || "-"}`,
+          `البيانات/الأنظمة المطلوبة: ${idea.neededData || "-"}`,
+          `تاريخ الإدخال: ${idea.createdAt}`,
+        ].join("\n");
+      }
+
+      document.getElementById("toggleIdeaForm").addEventListener("click", () => {
+        ideaPanel.classList.toggle("open");
+      });
+
+      ideaForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(ideaForm);
+        const idea = Object.fromEntries(formData.entries());
+        idea.id = crypto.randomUUID ? crypto.randomUUID() : `idea-${Date.now()}`;
+        idea.createdAt = new Date().toISOString();
+        ideas.unshift(idea);
+        saveIdeas();
+        renderIdeas();
+        ideaForm.reset();
+        ideaStatus.textContent = "تم حفظ الفكرة محليا. يمكنك نسخها أو تحميل كل الأفكار.";
+      });
+
+      document.getElementById("copyLatestIdea").addEventListener("click", async () => {
+        const text = latestIdeaText();
+        if (!text) {
+          ideaStatus.textContent = "لا توجد أفكار محفوظة للنسخ.";
+          return;
+        }
+        await navigator.clipboard.writeText(text);
+        ideaStatus.textContent = "تم نسخ آخر فكرة إلى الحافظة.";
+      });
+
+      document.getElementById("downloadIdeas").addEventListener("click", () => {
+        if (!ideas.length) {
+          ideaStatus.textContent = "لا توجد أفكار محفوظة للتحميل.";
+          return;
+        }
+        const blob = new Blob([JSON.stringify(ideas, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ai-adoption-ideas.json";
+        link.click();
+        URL.revokeObjectURL(url);
+        ideaStatus.textContent = "تم تجهيز ملف الأفكار للتحميل.";
+      });
+
+      document.getElementById("sendWhatsApp").addEventListener("click", () => {
+        const text = latestIdeaText();
+        const number = document.getElementById("targetWhatsApp").value.replace(/[^\d]/g, "");
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر واتساب.";
+          return;
+        }
+        if (!number) {
+          ideaStatus.textContent = "أدخل رقم واتساب مع مفتاح الدولة، مثال: 9665XXXXXXXX.";
+          return;
+        }
+        const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        ideaStatus.textContent = "تم فتح واتساب لإرسال آخر فكرة محفوظة.";
+      });
+
+      document.getElementById("sendWhatsAppApi").addEventListener("click", async () => {
+        const text = latestIdeaText();
+        const number = document.getElementById("targetWhatsApp").value.replace(/[^\d]/g, "");
+        const endpoint = document.getElementById("whatsappApiEndpoint").value.trim();
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر WhatsApp API.";
+          return;
+        }
+        if (!number) {
+          ideaStatus.textContent = "أدخل رقم واتساب مع مفتاح الدولة، مثال: 9665XXXXXXXX.";
+          return;
+        }
+        if (!endpoint) {
+          ideaStatus.textContent = "أدخل رابط WhatsApp API Proxy.";
+          return;
+        }
+        const pageHost = window.location.hostname;
+        const endpointHost = new URL(endpoint, window.location.href).hostname;
+        const localEndpoint = ["localhost", "127.0.0.1", "0.0.0.0"].includes(endpointHost);
+        const localPage = ["", "localhost", "127.0.0.1", "0.0.0.0"].includes(pageHost);
+        if (localEndpoint && !localPage) {
+          ideaStatus.textContent =
+            "رابط localhost يعمل فقط إذا كان خادم API يعمل على نفس جهازك. عند فتح العرض من GitHub/htmlpreview استخدم رابط HTTPS منشور لخادم WhatsApp API.";
+          return;
+        }
+        ideaStatus.textContent = "جاري الإرسال عبر WhatsApp API...";
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ to: number, message: text }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(result.error || "تعذر إرسال الرسالة عبر WhatsApp API.");
+          }
+          ideaStatus.textContent = "تم إرسال آخر فكرة عبر WhatsApp API.";
+        } catch (error) {
+          ideaStatus.textContent = `فشل الإرسال عبر API: ${error.message}`;
+        }
+      });
+
+      document.getElementById("sendEmail").addEventListener("click", () => {
+        const text = latestIdeaText();
+        const email = document.getElementById("targetEmail").value.trim();
+        if (!text) {
+          ideaStatus.textContent = "احفظ فكرة أولا قبل إرسالها عبر البريد.";
+          return;
+        }
+        if (!email) {
+          ideaStatus.textContent = "أدخل البريد الإلكتروني المستقبل.";
+          return;
+        }
+        const subject = encodeURIComponent("فكرة جديدة لتبني الذكاء الاصطناعي");
+        const body = encodeURIComponent(text);
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+        ideaStatus.textContent = "تم فتح تطبيق البريد لإرسال آخر فكرة محفوظة.";
+      });
+
+      showSlide(0);
+      renderIdeas();
+    </script>
+  </body>
+</html>
