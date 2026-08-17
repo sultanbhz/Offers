@@ -1106,7 +1106,8 @@
               </div>
               <p class="form-help">
                 أدخل رقم واتساب مع مفتاح الدولة بدون علامة +. زر API يرسل عبر خادم وسيط آمن حتى لا يظهر
-                توكن WhatsApp Business داخل المتصفح. زر رابط واتساب يبقى خيارا احتياطيا بدون API.
+                توكن WhatsApp Business داخل المتصفح. إذا فتحت العرض من GitHub أو htmlpreview فلن يعمل
+                `localhost`؛ استخدم رابط HTTPS لخادم API منشور. زر رابط واتساب يبقى خيارا احتياطيا بدون API.
               </p>
               <div class="idea-actions">
                 <button class="control primary-action" type="button" id="sendWhatsAppApi">إرسال عبر WhatsApp API</button>
@@ -1275,6 +1276,15 @@
         }
         if (!endpoint) {
           ideaStatus.textContent = "أدخل رابط WhatsApp API Proxy.";
+          return;
+        }
+        const pageHost = window.location.hostname;
+        const endpointHost = new URL(endpoint, window.location.href).hostname;
+        const localEndpoint = ["localhost", "127.0.0.1", "0.0.0.0"].includes(endpointHost);
+        const localPage = ["", "localhost", "127.0.0.1", "0.0.0.0"].includes(pageHost);
+        if (localEndpoint && !localPage) {
+          ideaStatus.textContent =
+            "رابط localhost يعمل فقط إذا كان خادم API يعمل على نفس جهازك. عند فتح العرض من GitHub/htmlpreview استخدم رابط HTTPS منشور لخادم WhatsApp API.";
           return;
         }
         ideaStatus.textContent = "جاري الإرسال عبر WhatsApp API...";

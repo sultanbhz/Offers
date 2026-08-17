@@ -35,6 +35,14 @@ Then open the presentation and keep the WhatsApp API Proxy field as:
 http://localhost:3000/send-whatsapp
 ```
 
+Important: `localhost` only works when the presentation is opened on the same machine where this server is running. If the presentation is opened from GitHub, htmlpreview, or any public website, the browser will look for `localhost` on the viewer's device, not on GitHub or Cursor Cloud.
+
+For a shared online presentation, deploy this proxy to a public HTTPS endpoint, then use that endpoint in the presentation, for example:
+
+```text
+https://your-domain.com/send-whatsapp
+```
+
 ## Request format
 
 ```json
